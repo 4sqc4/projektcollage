@@ -9,6 +9,7 @@ class PremiumAccount(BankAccount):
 
     def withdraw(self, amount):
         self._check_status()
+        self._check_amount(amount)
 
         if amount > (self._balance + self.overdraft_limit):
             raise InsufficientFundsError("Превышен лимит овердрафта")
